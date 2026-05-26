@@ -1,0 +1,20 @@
+﻿services:
+  - type: web
+    name: whu-telecom-review
+    env: docker
+    autoDeploy: true
+    disk:
+      name: app-data
+      mountPath: /var/data
+      sizeGB: 2
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: DB_PATH
+        value: /var/data/data.db
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false

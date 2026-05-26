@@ -1,0 +1,67 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>教师详情 - 武大电信教师评价平台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hero compact">
+    <a class="link-back" href="/">返回教师列表</a>
+    <h1 id="teacherName">教师详情</h1>
+    <p id="teacherDept"></p>
+    <p id="entryModeText" class="small"></p>
+    <p><a id="switchEntryLink" class="link-back" href="/">切换入口</a></p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>当前权限</h2>
+      <div id="authStatus" class="hint"></div>
+      <p class="small">管理员账号：<code>admin</code>。管理员可删除评价、增补老师（增补在首页）。</p>
+    </section>
+
+    <section class="panel">
+      <h2>提交匿名评价</h2>
+      <form id="reviewForm" class="form-grid">
+        <label>匿名昵称（可选）<input class="input" name="nickname" placeholder="匿名用户" /></label>
+        <input type="hidden" id="reviewTypeInput" name="review_type" />
+        <label id="courseNameWrap">课程名称<input class="input" name="course_name" id="courseNameInput" /></label>
+        <label id="selfGradeWrap">自己均分（0-100）<input class="input" type="number" min="0" max="100" step="0.1" name="self_grade" id="selfGradeInput" /></label>
+        <label id="overallScoreLabel"><span id="overallScoreLabelText">综合评分（1-5）</span><input class="input" type="number" min="1" max="5" name="overall_score" required /></label>
+        <label id="teachingScoreWrap">教学清晰度（1-5）<input class="input" type="number" min="1" max="5" name="teaching_score" /></label>
+        <label id="workloadScoreWrap">作业负担合理性（1-5）<input class="input" type="number" min="1" max="5" name="workload_score" /></label>
+        <label id="difficultyScoreLabel"><span id="difficultyScoreLabelText">课程难度（1-5）</span><input class="input" type="number" min="1" max="5" name="difficulty_score" required /></label>
+        <label class="span-2">评价内容<textarea class="input" rows="4" name="comment" required></textarea></label>
+        <button class="btn span-2" type="submit">提交评价</button>
+      </form>
+      <div id="reviewMsg" class="hint"></div>
+    </section>
+
+    <section class="panel">
+      <h2>统计分析</h2>
+      <div id="statsArea"></div>
+    </section>
+
+    <section class="panel">
+      <h2>用户评价</h2>
+      <div class="row-gap filter-bar">
+        <select id="reviewSort" class="input">
+          <option value="latest">按时间（最新）</option>
+          <option value="score_desc">按综合分（高到低）</option>
+          <option value="score_asc">按综合分（低到高）</option>
+        </select>
+        <input id="reviewKeyword" class="input" placeholder="搜索评价关键词" />
+      </div>
+      <div id="reviewCountHint" class="small"></div>
+      <div id="reviewList" class="stack"></div>
+      <div class="row-gap" style="margin-top:10px;">
+        <button id="loadMoreBtn" class="btn secondary" type="button" style="display:none;">加载更多评价</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>武大电信教师评价平台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <button id="adminInfoBtn" class="btn info-fab" type="button" style="display:none;">信息</button>
+  <aside id="adminInfoDrawer" class="drawer" style="display:none;">
+    <div class="drawer-head">
+      <h3>新增评价信息流</h3>
+      <button id="closeDrawerBtn" class="btn secondary" type="button">关闭</button>
+    </div>
+    <div id="drawerReviewList" class="stack"></div>
+  </aside>
+
+  <header class="hero">
+    <h1>武大电信教师评价平台</h1>
+    <p>匿名评价、互评留言、数据分析</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>账号登录</h2>
+      <div id="authStatus" class="hint"></div>
+      <form id="loginForm" class="form-grid">
+        <label>用户名<input class="input" name="username" required /></label>
+        <label>密码<input class="input" type="password" name="password" required /></label>
+        <label>登录类型
+          <select class="input" name="role">
+            <option value="user">普通用户</option>
+            <option value="admin">管理员</option>
+          </select>
+        </label>
+        <div class="span-2 row-gap">
+          <button class="btn" type="submit">登录</button>
+          <button class="btn secondary" type="button" id="logoutBtn">退出登录</button>
+        </div>
+      </form>
+      <form id="registerForm" class="form-grid" style="margin-top:12px;">
+        <label>新用户名<input class="input" name="username" required /></label>
+        <label>新密码（至少6位）<input class="input" type="password" name="password" required /></label>
+        <button class="btn span-2" type="submit">注册普通用户</button>
+      </form>
+      <div id="authMsg" class="hint"></div>
+    </section>
+
+    <div id="protectedContent" style="display:none;">
+      <section class="panel">
+        <h2>选择评价入口</h2>
+        <div class="row-gap">
+          <button id="entryCourseBtn" class="btn" type="button">课程评价入口</button>
+          <button id="entryMentorBtn" class="btn secondary" type="button">导师评价入口</button>
+        </div>
+        <div id="entryHint" class="small" style="margin-top:8px;"></div>
+      </section>
+
+      <section class="panel" id="adminPanel" style="display:none;">
+        <h2>管理员操作</h2>
+        <form id="addTeacherForm" class="form-grid">
+          <label>老师姓名<input class="input" name="name" required /></label>
+          <label>所属部门<input class="input" name="department" required placeholder="如：信息与通信工程系" /></label>
+          <button class="btn span-2" type="submit">增补老师</button>
+        </form>
+        <div id="adminMsg" class="hint"></div>
+      </section>
+
+      <section class="panel stats-panel">
+        <h2>平台总览</h2>
+        <div id="overview" class="overview-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="row-between">
+          <h2 id="teacherListTitle">课程评价老师列表</h2>
+          <div class="row-gap filter-bar">
+            <select id="deptFilter" class="input">
+              <option value="">全部部门</option>
+            </select>
+            <input id="searchInput" class="input" placeholder="搜索老师姓名" />
+            <input id="courseSearchInput" class="input" placeholder="按课程名称检索（课程入口）" style="display:none;" />
+          </div>
+        </div>
+        <div id="teacherCountHint" class="small"></div>
+        <div id="teacherList" class="card-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/index.js"></script>
+</body>
+</html>
